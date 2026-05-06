@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>诚心通讯 - 实时价目表</title>
+    <style>
+        :root {
+            --primary-blue: #0088cc;
+            --accent-teal: #00b4db;
+            --danger-red: #ff4d4f;
+            --light-bg: #f0f4f8;
+            --card-white: #ffffff;
+            --text-dark: #2c3e50;
+            --text-gray: #7f8c8d;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .top-notice {
+            background-color: #fff2f0;
+            border-bottom: 1px solid #ffccc7;
+            color: var(--danger-red);
+            text-align: center;
+            padding: 10px 15px;
+            font-size: 13px;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-teal));
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 0 4px 12px rgba(0, 136, 204, 0.2);
+        }
+
+        .header h1 { margin: 0; font-size: 22px; }
+        .header .sub-info { margin-top: 10px; font-size: 14px; opacity: 0.9; }
+
+        .container { padding: 20px 15px; max-width: 600px; margin: 0 auto; }
+
+        .category-card {
+            background: var(--card-white);
+            border-radius: 18px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .category-title {
+            padding: 12px 18px;
+            background-color: #f8fbff;
+            border-bottom: 1px solid #edf2f7;
+            color: var(--primary-blue);
+            font-weight: bold;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .category-title::before {
+            content: ""; width: 4px; height: 16px; background-color: var(--primary-blue);
+            margin-right: 10px; border-radius: 2px;
+        }
+
+        .item {
+            padding: 15px 18px;
+            border-bottom: 1px solid #f7f9fc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .item:last-child { border-bottom: none; }
+
+        .item-name { display: block; font-size: 15px; font-weight: 500; color: #34495e; }
+        .item-desc { display: block; font-size: 12px; color: var(--text-gray); margin-top: 3px; }
+        .item-price { font-size: 18px; font-weight: 700; color: var(--primary-blue); margin-left: 10px; white-space: nowrap; }
+        .item-price::before { content: "¥"; font-size: 12px; margin-right: 2px; }
+
+        .sold-out { opacity: 0.5; filter: grayscale(1); }
+        .tag-bonus { color: #27ae60; font-size: 11px; font-weight: bold; }
+
+        .contact-btn {
+            display: block;
+            background-color: #ffffff;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            text-align: center;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 15px;
+            margin: 20px 10px;
+            font-weight: bold;
+        }
+
+        footer { text-align: center; padding: 20px; color: var(--text-gray); font-size: 12px; }
+    </style>
+</head>
+<body>
+
+<div class="top-notice">
+    账单每日核对现结 | ⚠️ 不包百分百注册业务
+</div>
+
+<div class="header">
+    <h1>诚心通讯 · 实时价目表</h1>
+    <div class="sub-info">📦 申通 ¥10 | 京东空运 ¥15</div>
+    <div style="font-size: 12px; margin-top: 5px; opacity: 0.8;">量大询问实时价 | 拖帐请绕道</div>
+</div>
+
+<div class="container">
+    <!-- 香港带号 -->
+    <div class="category-card">
+        <div class="category-title">香港带号卡 (鸭聊佳/联通/CSL)</div>
+        <div class="item">
+            <div class="item-info">
+                <span class="item-name">鸭聊佳 3天2G / 15天10G / 30天15G</span>
+                <span class="item-desc">查询代码: *#130# (需2G基站)</span>
+            </div>
+            <div class="item-price">24 / 77 / 93</div>
+        </div>
+        <div class="item">
+            <div class="item-info">
+                <span class="item-name">鸭聊佳 年卡 15G / 18G</span>
+                <span class="item-desc">无痕官方激活 <span class="tag-bonus">后期+3个月</span></span>
+            </div>
+            <div class="item-price">148 / 166</div>
+        </div>
+        <div class="item">
+            <div class="item-info">
+                <span class="item-name">大中华(联通) 30天18G / 半年21G</span>
+                <span class="item-desc">查询代码: *118*55#</span>
+            </div>
+            <div class="item-price">98 / 122</div>
+        </div>
+        <div class="item">
+            <div class="item-info">
+                <span class="item-name">大中华 一年30G / 半年38G / 68G</span>
+            </div>
+            <div class="item-price">170 / 178 / 315</div>
+        </div>
+        <div class="item">
+            <div class="item-info"><span class="item-name">CSL 一年15G / 中港通 一年25G</span></div>
+            <div class="item-price">128 / 145</div>
+        </div>
+        <div class="item">
+            <div class="item-info"><span class="item-name">英国电信年卡 50G (带号)</span></div>
+            <div class="item-price">300</div>
+        </div>
+    </div>
+
+    <!-- 纯流量 -->
+    <div class="category-card">
+        <div class="category-title">纯流量上网卡 (美/澳/新/全球)</div>
+        <div class="item">
+            <div class="item-info">
+                <span class="item-name">美国纯流量 年卡 15G / 20G</span>
+                <span class="item-desc">查询代码: *129#</span>
+            </div>
+            <div class="item-price">135 / 155</div>
+        </div>
+        <div class="item">
+            <div class="item-info">
+                <span class="item-name">澳门 CTM 365天 15G / 20G / 50G</span>
+                <span class="item-desc">用完带512k无限低速</span>
+            </div>
+            <div class="item-price">135 / 155 / 250</div>
+        </div>
+        <div class="item">
+            <div class="item-info">
+                <span class="item-name">八国通/新加坡IP 年卡 30G</span>
+                <span class="item-desc">纯香港IP | 极速体验</span>
+            </div>
+            <div class="item-price">185</div>
+        </div>
+        <div class="item">
+            <div class="item-info">
+                <span class="item-name">40国旅游年卡 66G / 88G</span>
+                <span class="item-desc">可续费延期</span>
+            </div>
+            <div class="item-price">300 / 350</div>
+        </div>
+        <div class="item">
+            <div class="item-info">
+                <span class="item-name">亚太9国 一年 20G / 28G</span>
+            </div>
+            <div class="item-price">145 / 165</div>
+        </div>
+    </div>
+
+    <!-- 注册卡 -->
+    <div class="category-card">
+        <div class="category-title">全球注册卡系列</div>
+        <div class="item">
+            <div class="item-info"><span class="item-name">CSL 黄蓝卡 / 数码通 / 全港通紫卡</span></div>
+            <div class="item-price">34 / 40 / 40</div>
+        </div>
+        <div class="item">
+            <div class="item-info"><span class="item-name">美国 Boom / ENC / 橙卡(无限)</span></div>
+            <div class="item-price">50 / 78 / 160</div>
+        </div>
+        <div class="item">
+            <div class="item-info"><span class="item-name">西班牙半年 / 荷兰 / 菲律宾TM</span></div>
+            <div class="item-price">78 / 60 / 30</div>
+        </div>
+        <div class="item">
+            <div class="item-info">
+                <span class="item-name">其他国家 (德/法/日/捷/意等)</span>
+                <span class="item-desc">实时询价</span>
+            </div>
+            <div class="item-price">询价</div>
+        </div>
+    </div>
+
+    <a href="https://t.me/xiaoaitx001" class="contact-btn">✈️ 联系客服：@xiaoaitx001</a>
+
+    <footer>
+        诚心通讯 · 感谢支持
+    </footer>
+</div>
+
+</body>
+</html>
